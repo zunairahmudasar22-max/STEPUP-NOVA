@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEPUP NOVA — Learn it. Apply it. Prove it. | Global Student Development Platform</title>
+  <meta name="description" content="STEPUP NOVA is an AI-powered global student development platform helping high-school and university students discover verified opportunities, turn academic learning into practical projects, build portfolios, and create their own initiatives." />
+  <meta property="og:title" content="STEPUP NOVA — Learn it. Apply it. Prove it." />
+  <meta property="og:description" content="Discover verified opportunities, run interactive learning simulations, build structured portfolios, and design your personal development roadmap." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#050914" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "STEPUP NOVA",
+    "description": "AI-powered global student development platform. Learn it. Apply it. Prove it."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nova: {
+              bg: '#050914',
+              surface: '#0A1124',
+              card: '#0F1A33',
+              cardHover: '#142244',
+              border: '#1E2D52',
+              blue: '#3B82F6',
+              blueBright: '#60A5FA',
+              cyan: '#22D3EE'
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; background: #050914; color: #f1f5f9; font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .nova-grid-bg {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(59, 130, 246, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 82% 16%, rgba(34, 211, 238, 0.12) 0%, transparent 38%),
+        linear-gradient(to right, rgba(30, 45, 82, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 45, 82, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+    }
+    .nova-text-gradient {
+      background: linear-gradient(135deg, #60a5fa 0%, #22d3ee 55%, #a5f3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nova-btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #0891b2 100%);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.16s ease;
+    }
+    .nova-btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 26px -8px rgba(34, 211, 238, 0.45);
+      transform: translateY(-1px);
+    }
+    .nova-card {
+      background: rgba(15, 26, 51, 0.8);
+      border: 1px solid rgba(30, 45, 82, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.28s ease-out both; }
+    .nova-input {
+      width: 100%;
+      border-radius: 0.75rem;
+      background: #0A1124;
+      border: 1px solid #1E2D52;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      color: #f1f5f9;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .nova-input:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+    }
+    @media print {
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-card { background: #fff !important; color: #0f172a !important; border: 1px solid #cbd5e1 !important; }
+      .print-card * { color: #0f172a !important; }
+    }
+  </style>
+</head>
+<body class="bg-nova-bg text-slate-100 antialiased min-h-screen">
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="fixed bottom-4 right-4 z-[80] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 no-print"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm no-print">
+    <div class="nova-card rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-nova-border">
+        <h2 id="modal-title" class="font-display font-semibold text-lg text-white">Modal</h2>
+        <button id="modal-close-btn" class="text-slate-400 hover:text-white p-1" aria-label="Close modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- App Root -->
+  <div id="app-root"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'stepup_nova_html_state_v1';
+      const AI_KEY_STORAGE = 'stepup_nova_gemini_api_key_local';
+      const AI_MODEL_STORAGE = 'stepup_nova_gemini_model_local';
+
+      const PORTFOLIO_SECTIONS = [
+        ['introduction', 'Personal Introduction'],
+        ['academic_interests', 'Academic Interests'],
+        ['skills', 'Skills'],
+        ['projects', 'Projects'],
+        ['competitions', 'Competitions'],
+        ['volunteering', 'Volunteering'],
+        ['leadership', 'Leadership'],
+        ['research', 'Research'],
+        ['certificates', 'Certificates'],
+        ['achievements', 'Achievements'],
+        ['reflections', 'Reflections']
+      ];
+
+      const OPP_CATEGORIES = [
+        ['all', 'All Categories'],
+        ['scholarship', 'Scholarships'],
+        ['competition', 'Competitions'],
+        ['internship', 'Internships'],
+        ['research', 'Research'],
+        ['fellowship', 'Fellowships'],
+        ['volunteering', 'Volunteering'],
+        ['hackathon', 'Hackathons'],
+        ['online_course', 'Online Courses'],
+        ['entrepreneurship', 'Entrepreneurship'],
+        ['leadership', 'Leadership']
+      ];
+
+      const SIM_DOMAINS = [
+        'Medicine', 'Business', 'Technology', 'Engineering',
+        'Environmental Science', 'International Relations', 'Research', 'Entrepreneurship'
+      ];
+
+      const CREATOR_STAGES = [
+        'Discover Real Problems',
+        'Target Community & Audience',
+        'Research the Problem',
+        'Original Project Concept',
+        'Implementation Plan',
+        'Potential Community Partners',
+        'Impact Measurement Framework',
+        'Track Project Progress',
+        'Document Evidence',
+        'Final Impact Report'
+      ];
+
+      const NAV_ITEMS = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'gauge' },
+        { id: 'opportunities', label: 'Opportunity Finder', icon: 'compass' },
+        { id: 'knowledge', label: 'Knowledge-to-Action', icon: 'lightbulb' },
+        { id: 'simulator', label: 'Experience Simulator', icon: 'sparkles' },
+        { id: 'portfolio', label: 'Portfolio Builder', icon: 'folder-kanban' },
+        { id: 'gap', label: 'Gap Analysis', icon: 'target' },
+        { id: 'roadmap', label: 'Personal Roadmap', icon: 'map' },
+        { id: 'feedback', label: 'Project Feedback', icon: 'message-square-code' },
+        { id: 'creator', label: 'Experience Creator', icon: 'rocket', badge: 'Module' },
+        { id: 'settings', label: 'Settings & Privacy', icon: 'settings' }
+      ];
+
+      function defaultState() {
+        return {
+          route: 'landing',
+          mobileNavOpen: false,
+          profile: {
+            displayName: '',
+            country: '',
+            educationLevel: 'high_school',
+            ageBand: 'prefer_not_to_say',
+            guardianAck: false,
+            weeklyHours: 5,
+            interests: '',
+            skills: '',
+            careerDirections: '',
+            goals: '',
+            visibility: 'private',
+            aiConsent: true
+          },
+          opportunities: [],
+          savedOppIds: [],
+          oppFilters: {
+            category: 'all',
+            country: '',
+            educationLevel: 'all',
+            format: 'all',
+            costType: 'all',
+            age: '',
+            deadlineBefore: '',
+            skills: ''
+          },
+          oppAiResult: null,
+          oppAiError: '',
+          oppAiGuide: null,
+          oppPasteResult: null,
+          projects: [],
+          lastBlueprint: null,
+          sim: null,
+          simHistory: [],
+          simFeedback: null,
+          simReflectionPrompt: '',
+          simReport: null,
+          simDomain: 'Technology',
+          simDifficulty: 'beginner',
+          portfolioItems: [],
+          portfolioSummary: null,
+          portfolioAiTip: null,
+          gapAnalysis: null,
+          roadmap: null,
+          completedMilestones: [],
+          feedbackResult: null,
+          feedbackHistory: [],
+          creatorTitle: '',
+          creatorInterest: '',
+          creatorActiveStep: 1,
+          creatorStepsData: {},
+          activities: []
+        };
+      }
+
+      function safeReadStorage(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      }
+      function safeWriteStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch { /* ignore */ }
+      }
+      function safeRemoveStorage(key) {
+        try { localStorage.removeItem(key); } catch { /* ignore */ }
+      }
+
+      function loadState() {
+        try {
+          const raw = safeReadStorage(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultState(), parsed, {
+            mobileNavOpen: false,
+            profile: Object.assign(defaultState().profile, parsed.profile || {}),
+            oppFilters: Object.assign(defaultState().oppFilters, parsed.oppFilters || {})
+          });
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let busyFlag = false;
+
+      function saveState() {
+        const copy = Object.assign({}, state, { mobileNavOpen: false });
+        safeWriteStorage(STORAGE_KEY, JSON.stringify(copy));
+      }
+
+      function getApiKey() {
+        return (safeReadStorage(AI_KEY_STORAGE) || '').trim();
+      }
+      function getGeminiModel() {
+        return (safeReadStorage(AI_MODEL_STORAGE) || 'gemini-2.5-flash').trim();
+      }
+      function isAiConfigured() {
+        return getApiKey().length > 10;
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function splitCsv(str) {
+        return String(str || '').split(',').map(s => s.trim()).filter(Boolean);
+      }
+
+      function isValidUrl(url) {
+        try {
+          const u = new URL(String(url || '').trim());
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
+
+      function logActivity(summary) {
+        state.activities.unshift({
+          id: 'act-' + Date.now(),
+          summary,
+          createdAt: new Date().toISOString()
+        });
+        state.activities = state.activities.slice(0, 15);
+      }
+
+      function showToast(message, type = 'info') {
+        const root = document.getElementById('toast-root');
+        if (!root) return;
+        const colors = type === 'success'
+          ? 'border-emerald-500/40 bg-emerald-950/95 text-emerald-100'
+          : type === 'error'
+          ? 'border-rose-500/40 bg-rose-950/95 text-rose-100'
+          : 'border-blue-500/40 bg-nova-card/95 text-slate-100';
+        const el = document.createElement('div');
+        el.className = `rounded-xl border px-3.5 py-3 shadow-xl text-sm flex items-start justify-between gap-2 fade-up ${colors}`;
+        el.innerHTML = `<span class="leading-snug">${esc(message)}</span><button class="opacity-70 hover:opacity-100 shrink-0 text-xs">✕</button>`;
+        el.querySelector('button').addEventListener('click', () => el.remove());
+        root.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+      }
+
+      function openModal(title, htmlContent, onBind) {
+        const modal = document.getElementById('modal-root');
+        document.getElementById('modal-title').textContent = title;
+        const body = document.getElementById('modal-body');
+        body.innerHTML = htmlContent;
+        modal.classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        if (typeof onBind === 'function') onBind(body);
+      }
+
+      function closeModal() {
+        document.getElementById('modal-root').classList.add('hidden');
+      }
+
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.getElementById('modal-root').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-root') closeModal();
+      });
+
+      function extractJsonObject(rawText) {
+        let text = String(rawText || '').trim();
+        if (text.startsWith('```')) {
+          text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        }
+        try {
+          return JSON.parse(text);
+        } catch {
+          const s = text.indexOf('{');
+          const e = text.lastIndexOf('}');
+          if (s !== -1 && e > s) return JSON.parse(text.slice(s, e + 1));
+          throw new Error('AI returned malformed JSON. Please try again.');
+        }
+      }
+
+      async function callGeminiJson(systemInstruction, userPrompt, temperature = 0.35) {
+        const apiKey = getApiKey();
+        if (!apiKey || apiKey.length < 10) {
+          const err = new Error('Google Gemini API key is not configured yet. Open Settings & Privacy to add your personal Gemini API key for live AI in this standalone HTML file, or deploy the included Netlify backend ZIP for secure server-side production keys.');
+          err.code = 'AI_NOT_CONFIGURED';
+          throw err;
+        }
+        if (!state.profile.aiConsent) {
+          throw new Error('AI processing consent is turned off in Settings & Privacy.');
+        }
+        const model = getGeminiModel();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemInstruction }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature,
+              maxOutputTokens: 2500,
+              responseMimeType: 'application/json'
+            }
+          })
+        });
+        if (!res.ok) {
+          let msg = `Gemini API HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            msg = j?.error?.message || msg;
+          } catch { /* ignore */ }
+          throw new Error(msg);
+        }
+        const data = await res.json();
+        const text = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('\n').trim();
+        if (!text) throw new Error('Gemini returned an empty response. Please revise your input and retry.');
+        return { model, data: extractJsonObject(text) };
+      }
+
+      function checkHardEligibility(opp, filters) {
+        const today = new Date().toISOString().slice(0, 10);
+        const failures = [];
+        const expired = !opp.isRolling && opp.deadline && opp.deadline < today;
+        if (expired) failures.push('Deadline passed (expired).');
+        if (filters.category !== 'all' && opp.category !== filters.category) failures.push('Category mismatch.');
+        if (filters.format !== 'all' && opp.format !== filters.format && opp.format !== 'hybrid') failures.push('Format mismatch.');
+        if (filters.costType !== 'all') {
+          if (filters.costType === 'free' && opp.costType !== 'free' && opp.costType !== 'funded') failures.push('Not free/funded.');
+          if (filters.costType !== 'free' && opp.costType !== filters.costType) failures.push('Cost mismatch.');
+        }
+        if (filters.educationLevel !== 'all' && opp.educationLevels && opp.educationLevels.length) {
+          if (!opp.educationLevels.includes('all') && !opp.educationLevels.includes(filters.educationLevel)) {
+            failures.push('Education level mismatch.');
+          }
+        }
+        if (filters.country && filters.country.trim()) {
+          const target = filters.country.trim().toLowerCase();
+          const list = (opp.countryEligibility || []).map(c => c.toLowerCase());
+          const global = list.length === 0 || list.some(c => ['global', 'worldwide', 'international', 'all'].includes(c));
+          if (!global && !list.includes(target)) failures.push('Country restricted.');
+        }
+        const ageNum = filters.age !== '' && !isNaN(Number(filters.age)) ? Number(filters.age) : null;
+        if (ageNum !== null) {
+          if (typeof opp.minAge === 'number' && ageNum < opp.minAge) failures.push(`Min age ${opp.minAge}.`);
+          if (typeof opp.maxAge === 'number' && ageNum > opp.maxAge) failures.push(`Max age ${opp.maxAge}.`);
+        }
+        if (filters.deadlineBefore && !opp.isRolling && opp.deadline && opp.deadline > filters.deadlineBefore) {
+          failures.push(`After ${filters.deadlineBefore}.`);
+        }
+        return { eligible: failures.length === 0, expired, failures };
+      }
+
+      function brandLogoHtml(small = false) {
+        const size = small ? 'w-7 h-7' : 'w-9 h-9';
+        const txt = small ? 'text-base' : 'text-lg';
+        return `
+          <div class="inline-flex items-center gap-2.5 select-none">
+            <div class="${size} rounded-xl bg-nova-surface border border-nova-border flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 64 64" fill="none" class="w-3/4 h-3/4">
+                <defs>
+                  <linearGradient id="snLogoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#22D3EE"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 46L26 28L36 35L50 15" stroke="url(#snLogoGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M41 15H50V24" stroke="#22D3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="26" cy="28" r="4" fill="#60A5FA"/>
+                <circle cx="36" cy="35" r="4" fill="#22D3EE"/>
+              </svg>
+            </div>
+            <span class="font-display font-bold tracking-tight text-white ${txt}">STEPUP <span class="text-nova-cyan">NOVA</span></span>
+          </div>
+        `;
+      }
+
+      function statusPillHtml() {
+        if (isAiConfigured()) {
+          return `<span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-medium text-emerald-300"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Live AI Key Set</span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-[11px] font-medium text-amber-300"><i data-lucide="info" class="w-3 h-3"></i>Awaiting API Key</span>`;
+      }
+
+      function configBannerHtml() {
+        if (isAiConfigured()) return '';
+        return `
+          <div class="mb-5 rounded-xl border border-amber-500/35 bg-amber-950/30 px-4 py-3 text-xs text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print">
+            <div>
+              <strong class="text-amber-200">Live AI Awaiting Configuration:</strong>
+              STEPUP NOVA never fakes AI responses or invents opportunities. All local workspace tools work now — add your Gemini API key in Settings to activate live AI generation.
+            </div>
+            <button data-nav="settings" class="shrink-0 rounded-lg border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 font-semibold text-amber-100 transition">Configure Key</button>
+          </div>
+        `;
+      }
+
+      function badge(text, tone = 'blue') {
+        const tones = {
+          blue: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+          cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+          emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          slate: 'bg-slate-700/40 text-slate-300 border-slate-600/40'
+        };
+        return `<span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${tones[tone] || tones.blue}">${esc(text)}</span>`;
+      }
+
+      function scoreBar(label, value, max = 100) {
+        const pct = Math.max(0, Math.min(100, (Number(value || 0) / max) * 100));
+        const grad = pct >= 75 ? 'from-cyan-400 to-emerald-400' : pct >= 45 ? 'from-blue-500 to-cyan-400' : 'from-amber-500 to-orange-400';
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-medium text-slate-200">${esc(label)}</span>
+              <span class="font-semibold text-nova-cyan">${esc(value)}/${max}</span>
+            </div>
+            <div class="h-2 rounded-full bg-nova-surface border border-nova-border overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r ${grad} transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      function navigate(route) {
+        state.route = route;
+        state.mobileNavOpen = false;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ======================== VIEW RENDERERS ========================
+
+      function renderLanding() {
+        const journey = [
+          ['01', 'Discover', 'Filter verified opportunities with programmatic eligibility checks.'],
+          ['02', 'Develop', 'Turn classroom topics into practical, measurable projects.'],
+          ['03', 'Apply', 'Follow a paced roadmap aligned to your goals and hours.'],
+          ['04', 'Experience', 'Practice realistic decisions in educational simulations.'],
+          ['05', 'Showcase', 'Organize real evidence into a clear portfolio without hype.']
+        ];
+        const features = [
+          ['compass', 'AI Opportunity Finder', 'Hard rules check age, country, format, cost, and deadlines before AI ranks verified listings.', 'opportunities'],
+          ['lightbulb', 'Knowledge-to-Action Engine', 'Turn any subject and topic into a realistic step-by-step project blueprint.', 'knowledge'],
+          ['sparkles', 'AI Experience Simulator', 'Interactive 3-stage scenarios across 8 fields with feedback and printable reports.', 'simulator'],
+          ['folder-kanban', 'AI Portfolio Builder', 'Build an 11-section portfolio and polish descriptions strictly from your facts.', 'portfolio'],
+          ['target', 'Portfolio Gap Analysis', 'Evaluate documented evidence across 6 dimensions to plan your next project.', 'gap'],
+          ['map', 'Personal Roadmap', 'Short-, medium-, and long-term milestones that track progress as you build.', 'roadmap'],
+          ['message-square-code', 'AI Project Feedback', 'Honest 8-criterion rubric reviews on proposals and progress updates.', 'feedback']
+        ];
+
+        return `
+          <div class="min-h-screen bg-nova-bg nova-grid-bg">
+            <header class="sticky top-0 z-40 border-b border-nova-border/70 bg-nova-bg/85 backdrop-blur-md">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+                <button data-nav="landing">${brandLogoHtml()}</button>
+                <div class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+                  <a href="#sn-journey" class="hover:text-white transition">How it works</a>
+                  <a href="#sn-features" class="hover:text-white transition">Platform</a>
+                  <a href="#sn-creator" class="hover:text-white transition">Experience Creator</a>
+                  <a href="#sn-trust" class="hover:text-white transition">Trust & Safety</a>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="hidden sm:block">${statusPillHtml()}</div>
+                  <button data-nav="dashboard" class="nova-btn-primary rounded-xl px-4 py-2 text-sm font-semibold text-white">Open Platform</button>
+                </div>
+              </div>
+            </header>
+
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 lg:pt-24 lg:pb-20 text-center">
+              <p class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-semibold tracking-wider uppercase text-cyan-300 mb-6">
+                Global Student Development Platform
+              </p>
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+                Learn it. Apply it. <span class="nova-text-gradient">Prove it.</span>
+              </h1>
+              <p class="mt-6 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                STEPUP NOVA doesn't just help students find opportunities. It helps high-school and university students build the skills, projects, and experience needed to create opportunities for themselves.
+              </p>
+              <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button data-nav="dashboard" class="nova-btn-primary rounded-xl px-7 py-3.5 text-base font-semibold text-white inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                  Launch Student Dashboard <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button data-nav="settings" class="rounded-xl border border-nova-border bg-nova-card/85 hover:bg-nova-cardHover px-7 py-3.5 text-base font-medium text-slate-100 w-full sm:w-auto transition">
+                  Configure Gemini API Key
+                </button>
+              </div>
+            </section>
+
+            <section id="sn-journey" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                ${journey.map(([step, title, desc]) => `
+                  <div class="nova-card rounded-2xl p-5 hover:border-blue-500/40 transition">
+                    <span class="text-xs font-display font-bold text-nova-cyan tracking-widest">${step}</span>
+                    <h2 class="mt-2 font-display font-semibold text-lg text-white">${title}</h2>
+                    <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">${desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <section id="sn-features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+              <div class="max-w-2xl mb-10">
+                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-nova-cyan mb-2">Core Platform</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Seven AI engines built for student growth</h2>
+                <p class="mt-2 text-slate-400 text-sm">Every AI action connects directly to the Google Gemini API with structured JSON validation and honest configuration checks.</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${features.map(([icon, title, desc, target]) => `
+                  <button data-nav="${target}" class="text-left group nova-card rounded-2xl p-6 hover:border-cyan-500/45 transition flex flex-col">
+                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center mb-4">
+                      <i data-lucide="${icon}" class="w-5 h-5 text-nova-cyan"></i>
+                    </div>
+                    <h3 class="font-display font-semibold text-lg text-white">${title}</h3>
+                    <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1">${desc}</p>
+                    <span class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-nova-blueBright group-hover:text-nova-cyan">
+                      Open tool <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+            </section>
+
+            <section id="sn-creator" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+              <div class="rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-nova-card via-[#0d1c3d] to-cyan-950/40 p-8 sm:p-12">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                  <div class="max-w-2xl">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-semibold text-cyan-300 mb-4">
+                      <i data-lucide="rocket" class="w-3.5 h-3.5"></i> Modular Premium Feature
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">STEPUP Experience Creator</h2>
+                    <p class="mt-3 text-slate-300 leading-relaxed text-sm sm:text-base">
+                      Move from an interest to creating a real-world initiative across 10 structured stages: problem discovery, target community, research, concept, plan, potential partner outreach, impact metrics, progress tracking, evidence, and final report.
+                    </p>
+                  </div>
+                  <button data-nav="creator" class="nova-btn-primary rounded-xl px-6 py-3.5 text-sm font-semibold text-white inline-flex items-center gap-2 shrink-0 justify-center">
+                    Open Experience Creator <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section id="sn-trust" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+              <div class="nova-card rounded-2xl p-8 flex flex-col md:flex-row gap-6 items-start">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-6 h-6 text-emerald-400"></i>
+                </div>
+                <div>
+                  <h2 class="font-display font-bold text-2xl text-white">Built for student trust, accuracy, and safety</h2>
+                  <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-300">
+                    <p><strong class="text-white">No invented opportunities:</strong> Listings require official URLs, source names, and verified dates.</p>
+                    <p><strong class="text-white">Honest simulations:</strong> Labeled clearly as STEPUP NOVA learning simulations — never real jobs or internships.</p>
+                    <p><strong class="text-white">Factual portfolio writing:</strong> AI improves clarity strictly from details you enter without inventing awards.</p>
+                    <p><strong class="text-white">Privacy first:</strong> Browser data stays local here; the companion Netlify + Supabase ZIP provides full RLS account isolation for production.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <footer class="border-t border-nova-border/70 mt-10">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <div class="flex items-center gap-3">${brandLogoHtml(true)} <span>Learn it. Apply it. Prove it.</span></div>
+                <div class="flex flex-wrap gap-5">
+                  <button data-nav="opportunities" class="hover:text-white">Opportunities</button>
+                  <button data-nav="knowledge" class="hover:text-white">Knowledge-to-Action</button>
+                  <button data-nav="simulator" class="hover:text-white">Simulator</button>
+                  <button data-nav="settings" class="hover:text-white">Settings</button>
+                </div>
+              </div>
+            </footer>
+          </div>
+        `;
+      }
+
+      function renderAppShell(innerHtml) {
+        const navLinks = NAV_ITEMS.map(item => {
+          const active = state.route === item.id;
+          return `
+            <button data-nav="${item.id}" class="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+              active
+                ? 'bg-gradient-to-r from-blue-600/25 to-cyan-500/15 text-white border border-blue-500/35'
+                : 'text-slate-400 hover:text-slate-100 hover:bg-white/5 border border-transparent'
+            }">
+              <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate flex-1 text-left">${item.label}</span>
+              ${item.badge ? `<span class="text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">${item.badge}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="min-h-screen bg-nova-bg flex">
+            <aside class="hidden lg:flex w-64 shrink-0 flex-col bg-nova-surface/95 border-r border-nova-border sticky top-0 h-screen no-print">
+              <div class="px-5 py-5 border-b border-nova-border/70">
+                <button data-nav="landing">${brandLogoHtml(true)}</button>
+              </div>
+              <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">${navLinks}</nav>
+              <div class="p-4 border-t border-nova-border/70 space-y-2.5">
+                ${statusPillHtml()}
+                <p class="text-[11px] text-slate-400 truncate">${esc(state.profile.displayName || 'Student Workspace')}</p>
+              </div>
+            </aside>
+
+            ${state.mobileNavOpen ? `
+              <div class="fixed inset-0 z-50 lg:hidden flex no-print">
+                <div id="mobile-overlay" class="fixed inset-0 bg-black/70"></div>
+                <aside class="relative w-72 max-w-[85vw] bg-nova-surface border-r border-nova-border h-full z-10 flex flex-col">
+                  <div class="px-5 py-4 border-b border-nova-border flex items-center justify-between">
+                    <button data-nav="landing">${brandLogoHtml(true)}</button>
+                    <button id="mobile-close-btn" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+                  </div>
+                  <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1">${navLinks}</nav>
+                </aside>
+              </div>
+            ` : ''}
+
+            <div class="flex-1 flex flex-col min-w-0">
+              <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-nova-surface/90 backdrop-blur-md border-b border-nova-border no-print">
+                <button id="mobile-menu-btn" class="p-1.5 -ml-1.5 text-slate-300 hover:text-white"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                <button data-nav="landing">${brandLogoHtml(true)}</button>
+                ${statusPillHtml()}
+              </header>
+              <main class="flex-1 px-4 sm:px-6 lg:px-10 py-6 lg:py-8 max-w-6xl w-full mx-auto fade-up">
+                ${configBannerHtml()}
+                ${innerHtml}
+              </main>
+            </div>
+          </div>
+        `;
+      }
+
+      function pageHeader(eyebrow, title, subtitle, actionHtml = '') {
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.16em] text-nova-cyan mb-1.5">${esc(eyebrow)}</p>
+              <h1 class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">${esc(title)}</h1>
+              <p class="text-sm text-slate-400 mt-1.5 max-w-2xl">${esc(subtitle)}</p>
+            </div>
+            ${actionHtml ? `<div class="shrink-0 flex flex-wrap gap-2">${actionHtml}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function renderDashboard() {
+        const coveredSections = new Set(state.portfolioItems.map(i => i.section)).size;
+        const portPct = Math.round((coveredSections / PORTFOLIO_SECTIONS.length) * 100);
+        const milestones = (state.roadmap?.horizons || []).flatMap(h => h.milestones || []);
+        const doneCount = state.completedMilestones.length;
+        const roadPct = milestones.length ? Math.round((doneCount / milestones.length) * 100) : 0;
+
+        return `
+          ${pageHeader(
+            'Student Dashboard',
+            state.profile.displayName ? `Welcome, ${state.profile.displayName}` : 'Welcome to STEPUP NOVA',
+            'Powered by your real saved browser data — zero fake progress or demo metrics.',
+            `<button data-nav="settings" class="text-xs font-semibold text-nova-cyan hover:text-white">Edit profile & API key →</button>`
+          )}
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="nova-card rounded-2xl p-5"><p class="text-xs text-slate-400">Saved Projects</p><p class="text-3xl font-display font-bold text-white mt-1">${state.projects.length}</p></div>
+            <div class="nova-card rounded-2xl p-5"><p class="text-xs text-slate-400">Portfolio Entries</p><p class="text-3xl font-display font-bold text-white mt-1">${state.portfolioItems.length}</p></div>
+            <div class="nova-card rounded-2xl p-5"><p class="text-xs text-slate-400">Saved Opportunities</p><p class="text-3xl font-display font-bold text-white mt-1">${state.savedOppIds.length}</p></div>
+            <div class="nova-card rounded-2xl p-5"><p class="text-xs text-slate-400">Roadmap Milestones</p><p class="text-3xl font-display font-bold text-white mt-1">${doneCount}/${milestones.length}</p></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+            <div class="nova-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between"><h2 class="font-display font-semibold text-white">Portfolio Coverage</h2><button data-nav="portfolio" class="text-xs text-nova-cyan hover:underline">Open builder</button></div>
+              ${scoreBar(`${coveredSections} of ${PORTFOLIO_SECTIONS.length} sections started`, portPct, 100)}
+              <div class="flex flex-wrap gap-1.5">${splitCsv(state.profile.skills).slice(0, 6).map(s => badge(s, 'blue')).join('') || '<span class="text-xs text-slate-400">Add your skills in Settings to personalize AI prompts.</span>'}</div>
+            </div>
+            <div class="nova-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between"><h2 class="font-display font-semibold text-white">Development Roadmap</h2><button data-nav="roadmap" class="text-xs text-nova-cyan hover:underline">Open roadmap</button></div>
+              ${scoreBar(state.roadmap ? state.roadmap.title : 'No roadmap generated yet', roadPct, 100)}
+              <p class="text-xs text-slate-400">${state.roadmap ? `${doneCount} of ${milestones.length} milestones completed.` : 'Generate a personalized roadmap tailored to your goals.'}</p>
+            </div>
+          </div>
+
+          <h2 class="font-display font-semibold text-white mb-3">Quick Actions</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+            ${[
+              ['opportunities', 'compass', 'Discover Opportunities', 'Filter verified listings with hard rules.'],
+              ['knowledge', 'lightbulb', 'Knowledge-to-Action', 'Turn a school topic into a real project.'],
+              ['simulator', 'sparkles', 'Experience Simulator', 'Practice realistic decisions across 8 fields.'],
+              ['gap', 'target', 'Portfolio Gap Analysis', 'Spot underrepresented evidence areas.'],
+              ['roadmap', 'map', 'Update Roadmap', 'Plan short-, medium-, and long-term goals.'],
+              ['creator', 'rocket', 'Experience Creator', 'Build a 10-stage community initiative.']
+            ].map(([to, icon, t, d]) => `
+              <button data-nav="${to}" class="text-left nova-card rounded-2xl p-4 hover:border-cyan-500/40 transition flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4 h-4 text-nova-cyan"></i></div>
+                <div class="min-w-0 flex-1"><p class="text-sm font-semibold text-white">${t}</p><p class="text-xs text-slate-400 mt-0.5">${d}</p></div>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="nova-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3"><h2 class="font-display font-semibold text-white">Saved Projects</h2><button data-nav="knowledge" class="text-xs text-nova-cyan hover:underline">+ New project</button></div>
+              ${state.projects.length === 0 ? '<p class="text-sm text-slate-400">No saved projects yet. Generate one in Knowledge-to-Action.</p>' : `
+                <ul class="space-y-2">
+                  ${state.projects.map(p => `<li class="flex items-center justify-between rounded-xl bg-nova-surface border border-nova-border px-3.5 py-2.5 text-sm"><span class="truncate pr-2 text-slate-100">${esc(p.title)}</span>${badge(p.source || 'project', 'cyan')}</li>`).join('')}
+                </ul>
+              `}
+            </div>
+            <div class="nova-card rounded-2xl p-5">
+              <h2 class="font-display font-semibold text-white mb-3">Recent Activity</h2>
+              ${state.activities.length === 0 ? '<p class="text-sm text-slate-400">Your actions will appear here as you use STEPUP NOVA.</p>' : `
+                <ul class="space-y-2">
+                  ${state.activities.slice(0, 6).map(a => `<li class="rounded-xl bg-nova-surface border border-nova-border px-3.5 py-2.5"><p class="text-xs text-slate-200">${esc(a.summary)}</p><p class="text-[11px] text-slate-500 mt-0.5">${new Date(a.createdAt).toLocaleString()}</p></li>`).join('')}
+                </ul>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderOpportunities() {
+        const f = state.oppFilters;
+        const checked = state.opportunities.map(o => ({ opp: o, el: checkHardEligibility(o, f) }));
+        const eligibleList = checked.filter(x => x.el.eligible);
+        const ineligibleList = checked.filter(x => !x.el.eligible);
+
+        return `
+          ${pageHeader(
+            'Feature 1 · Verified Discovery',
+            'AI Opportunity Finder',
+            'Deterministic eligibility rules check age, country, education, format, cost, and deadlines before AI ranks verified listings — with zero invented scholarships or deadlines.',
+            `
+              <button id="btn-open-add-opp" class="rounded-xl bg-nova-card hover:bg-nova-cardHover border border-nova-border px-4 py-2.5 text-sm font-medium text-slate-100 inline-flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i> Add Verified Opportunity</button>
+              <button id="btn-ai-guide-opp" ${busyFlag ? 'disabled' : ''} class="rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 px-4 py-2.5 text-sm font-semibold text-cyan-200 inline-flex items-center gap-2"><i data-lucide="search" class="w-4 h-4"></i> ${busyFlag ? 'Working...' : 'AI Discovery Guide'}</button>
+              <button id="btn-ai-rank-opp" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-4 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Ranking...' : 'AI Rank Matches'}</button>
+            `
+          )}
+
+          ${state.oppAiError ? `
+            <div class="mb-5 rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-xs text-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span><strong class="text-rose-200">AI Notice:</strong> ${esc(state.oppAiError)}</span>
+              <button data-nav="settings" class="shrink-0 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1 font-semibold text-white">Open Settings</button>
+            </div>
+          ` : ''}
+
+          <div class="nova-card rounded-2xl p-5 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Category</span>
+                <select id="opp-f-category" class="nova-input">${OPP_CATEGORIES.map(([v, l]) => `<option value="${v}" ${f.category === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Country</span>
+                <input id="opp-f-country" class="nova-input" placeholder="e.g. Pakistan" value="${esc(f.country)}" />
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Education level</span>
+                <select id="opp-f-edu" class="nova-input">
+                  ${[['all','All levels'],['secondary','Secondary'],['high_school','High school'],['college','College'],['undergraduate','Undergraduate'],['graduate','Graduate']].map(([v,l]) => `<option value="${v}" ${f.educationLevel===v?'selected':''}>${l}</option>`).join('')}
+                </select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Format</span>
+                <select id="opp-f-format" class="nova-input">
+                  ${[['all','Any format'],['online','Online'],['in_person','In-person'],['hybrid','Hybrid']].map(([v,l]) => `<option value="${v}" ${f.format===v?'selected':''}>${l}</option>`).join('')}
+                </select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Cost</span>
+                <select id="opp-f-cost" class="nova-input">
+                  ${[['all','Any cost'],['free','Free / Funded'],['paid','Paid']].map(([v,l]) => `<option value="${v}" ${f.costType===v?'selected':''}>${l}</option>`).join('')}
+                </select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Age (optional)</span>
+                <input id="opp-f-age" type="number" class="nova-input" placeholder="e.g. 17" value="${esc(f.age)}" />
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Deadline before</span>
+                <input id="opp-f-deadline" type="date" class="nova-input" value="${esc(f.deadlineBefore)}" />
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Your skills</span>
+                <input id="opp-f-skills" class="nova-input" placeholder="Python, Research" value="${esc(f.skills)}" />
+              </label>
+            </div>
+          </div>
+
+          <!-- AI Discovery Guide (works immediately from student profile without inventing fake listings) -->
+          ${state.oppAiGuide ? `
+            <div class="nova-card rounded-2xl p-5 mb-6 border-cyan-500/40 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-display font-semibold text-white">AI Opportunity Discovery Guide</h2>
+                ${badge(state.oppAiGuide.model || 'Gemini', 'cyan')}
+              </div>
+              <p class="text-sm text-slate-200">${esc(state.oppAiGuide.strategySummary || '')}</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-nova-surface border border-nova-border p-4 space-y-2">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-nova-cyan">Best Categories for You</p>
+                  <div class="flex flex-wrap gap-1.5">${(state.oppAiGuide.recommendedCategories || []).map(c => badge(c, 'blue')).join('')}</div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-amber-300 pt-2">Skills to Build First</p>
+                  <ul class="list-disc list-inside text-xs text-slate-300 space-y-0.5">${(state.oppAiGuide.skillsToBuild || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+                </div>
+                <div class="rounded-xl bg-nova-surface border border-nova-border p-4 space-y-2">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Verified Search Links (Click to Find Real Programs)</p>
+                  <div class="space-y-2">
+                    ${(state.oppAiGuide.searchQueries || []).map(q => `
+                      <a href="https://www.google.com/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 rounded-lg border border-nova-border bg-nova-card hover:border-cyan-500/40 px-3 py-2 text-xs text-slate-200 transition">
+                        <span class="truncate">${esc(q)}</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5 text-nova-cyan shrink-0"></i>
+                      </a>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- AI Paste & Check Fit -->
+          <div class="nova-card rounded-2xl p-5 mb-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-semibold text-white text-base">Paste & Analyze Any Real Opportunity</h2>
+                <p class="text-xs text-slate-400">Found a scholarship, internship, or competition online? Paste its text and official link below — AI checks your exact eligibility and fit.</p>
+              </div>
+            </div>
+            <form id="form-opp-paste" class="space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input name="officialUrl" type="url" class="nova-input" placeholder="Official link (https://...)" />
+                <input name="sourceName" class="nova-input" placeholder="Source / Organization (optional)" />
+              </div>
+              <textarea name="rawText" rows="3" required class="nova-input" placeholder="Paste the opportunity description, eligibility requirements, deadline, and details here..."></textarea>
+              <div class="flex flex-wrap gap-2">
+                <button type="submit" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Analyzing...' : 'Check Eligibility & Fit with AI'}
+                </button>
+              </div>
+            </form>
+            ${state.oppPasteResult ? `
+              <div class="mt-3 rounded-xl bg-nova-surface border border-cyan-500/35 p-4 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-white text-sm">${esc(state.oppPasteResult.title || 'Analyzed Opportunity')}</p>
+                    <p class="text-xs text-slate-400">${esc(state.oppPasteResult.organization || '')}</p>
+                  </div>
+                  ${badge(`${state.oppPasteResult.fitScore ?? 0}% match`, (state.oppPasteResult.fitScore || 0) >= 70 ? 'emerald' : 'amber')}
+                </div>
+                <p class="text-xs text-slate-200">${esc(state.oppPasteResult.fitSummary || '')}</p>
+                ${state.oppPasteResult.missingOrUnclear?.length ? `<p class="text-xs text-amber-300"><strong>Check before applying:</strong> ${esc(state.oppPasteResult.missingOrUnclear.join(' · '))}</p>` : ''}
+                ${state.oppPasteResult.nextSteps?.length ? `<p class="text-xs text-cyan-300"><strong>Next steps:</strong> ${esc(state.oppPasteResult.nextSteps.join(' · '))}</p>` : ''}
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button id="btn-save-parsed-opp" class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 hover:bg-emerald-500/25 px-3 py-1.5 text-xs font-semibold text-emerald-200">Save to My Opportunities</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${state.oppAiResult ? `
+            <div class="nova-card rounded-2xl p-5 mb-6 border-cyan-500/40 space-y-3">
+              <div class="flex items-center justify-between"><h2 class="font-display font-semibold text-white">AI Match Ranking</h2>${badge(state.oppAiResult.model || 'Gemini', 'cyan')}</div>
+              <p class="text-sm text-slate-200">${esc(state.oppAiResult.overallAdvice || '')}</p>
+              <div class="space-y-2.5">
+                ${(state.oppAiResult.rankings || []).map(r => {
+                  const matched = state.opportunities.find(o => o.id === r.opportunityId) || {};
+                  return `
+                  <div class="rounded-xl bg-nova-surface border border-nova-border p-4 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2"><strong class="text-white text-sm">${esc(r.title || matched.title || 'Opportunity')}</strong>${badge(`${r.matchScore ?? 0}% match`, (r.matchScore || 0) >= 70 ? 'emerald' : 'cyan')}</div>
+                    <p class="text-xs text-slate-300">${esc(r.whyItMatches || '')}</p>
+                    ${r.missingRequirementsOrRisks?.length ? `<p class="text-xs text-amber-300">Watch out: ${esc(r.missingRequirementsOrRisks.join(' · '))}</p>` : ''}
+                    ${matched.officialUrl ? `<a href="${esc(matched.officialUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-nova-cyan hover:underline pt-1">Open official link <i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
+                  </div>`;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${eligibleList.length === 0 ? `
+            <div class="nova-card rounded-2xl p-10 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-center justify-center mx-auto mb-3"><i data-lucide="compass" class="w-6 h-6 text-nova-cyan"></i></div>
+              <h3 class="font-display font-semibold text-white">${state.opportunities.length === 0 ? 'No saved opportunities yet' : 'No opportunities match all filters'}</h3>
+              <p class="text-sm text-slate-400 max-w-md mx-auto mt-1.5">${state.opportunities.length === 0 ? 'Use "AI Discovery Guide" above to get tailored real search links right away, paste any listing you find into "Paste & Analyze", or click "Add Verified Opportunity".' : `All ${ineligibleList.length} saved listing(s) were filtered out by hard eligibility rules. Try relaxing your filters above.`}</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${eligibleList.map(({ opp }) => {
+                const isSaved = state.savedOppIds.includes(opp.id);
+                return `
+                  <div class="nova-card rounded-2xl p-5 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-3">
+                      <div>
+                        <div class="flex flex-wrap gap-1.5 mb-1.5">${badge(opp.category.replace('_', ' '), 'blue')} ${badge('Verified source provided', 'emerald')}</div>
+                        <h3 class="font-display font-semibold text-white">${esc(opp.title)}</h3>
+                        <p class="text-xs text-slate-400">${esc(opp.organization)}</p>
+                      </div>
+                      <button data-toggle-opp="${opp.id}" class="p-2 rounded-lg border ${isSaved ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-300' : 'border-nova-border text-slate-400 hover:text-white'}" title="Bookmark">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                    <p class="text-xs text-slate-300">${esc(opp.description || '')}</p>
+                    <div class="text-xs text-slate-400 pt-2 border-t border-nova-border/70 space-y-0.5">
+                      <p>Eligibility: ${esc((opp.countryEligibility || ['Global']).join(', '))} · ${esc(opp.format)} · ${esc(opp.costType)}</p>
+                      <p>Deadline: ${opp.isRolling ? 'Rolling' : esc(opp.deadline || 'Check site')} · Verified: ${esc(opp.lastVerifiedAt)}</p>
+                      <p>Source: ${esc(opp.sourceName)}</p>
+                    </div>
+                    <a href="${esc(opp.officialUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-nova-cyan hover:underline inline-flex items-center gap-1 mt-auto">Official application link <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        `;
+      }
+
+      function renderKnowledge() {
+        const bp = state.lastBlueprint;
+        return `
+          ${pageHeader('Feature 2 · Practical Projects', 'Knowledge-to-Action Engine', 'Turn any academic subject and topic into a realistic, age-appropriate practical project blueprint.')}
+          <form id="form-k2a" class="nova-card rounded-2xl p-6 space-y-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Subject</span><input name="subject" required class="nova-input" placeholder="e.g. Biology" /></label>
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Academic topic</span><input name="topic" required class="nova-input" placeholder="e.g. Water pollution" /></label>
+            </div>
+            <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Interests</span><input name="interests" class="nova-input" value="${esc(state.profile.interests)}" placeholder="e.g. Environmental science" /></label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Skill level</span>
+                <select name="skillLevel" class="nova-input"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+              </label>
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Education level</span>
+                <select name="educationLevel" class="nova-input">
+                  <option value="high_school">High school</option><option value="college">College</option><option value="undergraduate">Undergraduate</option><option value="graduate">Graduate</option>
+                </select>
+              </label>
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Preferred duration</span><input name="duration" class="nova-input" value="4 weeks" /></label>
+            </div>
+            <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Available resources</span><textarea name="resources" rows="2" class="nova-input">Laptop, internet access, basic notebook</textarea></label>
+            <button type="submit" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Generating...' : 'Generate Project Blueprint'}</button>
+          </form>
+
+          ${bp ? `
+            <div class="nova-card rounded-2xl p-6 space-y-5 border-cyan-500/35">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  ${badge(bp.model || 'Gemini', 'cyan')}
+                  <h2 class="font-display font-bold text-2xl text-white mt-2">${esc(bp.projectTitle)}</h2>
+                  <p class="text-sm text-slate-300 mt-1">${esc(bp.summary)}</p>
+                </div>
+                <button id="btn-save-blueprint" class="rounded-xl border border-nova-border bg-nova-surface hover:bg-nova-cardHover px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="save" class="w-4 h-4"></i> Save to Projects</button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-nova-surface border border-nova-border p-4"><h3 class="text-sm font-semibold text-white mb-2">Real-World Applications</h3><ul class="list-disc list-inside text-xs text-slate-300 space-y-1">${(bp.realWorldApplications || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+                <div class="rounded-xl bg-nova-surface border border-nova-border p-4"><h3 class="text-sm font-semibold text-white mb-2">Measurable Outcomes</h3><ul class="list-disc list-inside text-xs text-slate-300 space-y-1">${(bp.measurableOutcomes || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+              </div>
+              <div class="space-y-2.5">${(bp.stepByStepPlan || []).map(s => `<div class="rounded-xl bg-nova-surface border border-nova-border p-4"><p class="text-xs font-semibold text-nova-cyan uppercase">${esc(s.phase)}</p><p class="text-sm font-semibold text-white">${esc(s.title)}</p><ul class="list-disc list-inside text-xs text-slate-300 mt-1 space-y-0.5">${(s.actions || []).map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div>
+              <div class="flex flex-wrap gap-2">${(bp.skillsDeveloped || []).map(s => badge(s, 'blue')).join('')}</div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderSimulator() {
+        return `
+          ${pageHeader(
+            'Feature 3 · Interactive Practice',
+            'AI Experience Simulator',
+            'Realistic 3-stage fictional educational scenarios across 8 fields. Always labeled as a learning simulation — never an internship or job.',
+            state.sim ? `<button id="btn-sim-reset" class="rounded-xl border border-nova-border bg-nova-card px-4 py-2 text-xs font-semibold text-white">New Simulation</button>` : ''
+          )}
+
+          ${!state.sim ? `
+            <div class="nova-card rounded-2xl p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Domain</span>
+                  <select id="sim-domain" class="nova-input">${SIM_DOMAINS.map(d => `<option value="${d}" ${state.simDomain===d?'selected':''}>${d}</option>`).join('')}</select>
+                </label>
+                <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Difficulty</span>
+                  <select id="sim-difficulty" class="nova-input">${['beginner','intermediate','advanced'].map(d => `<option value="${d}" ${state.simDifficulty===d?'selected':''}>${d}</option>`).join('')}</select>
+                </label>
+              </div>
+              <button id="btn-sim-start" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Starting...' : 'Start Learning Simulation'}</button>
+            </div>
+          ` : state.simReport ? `
+            <div class="nova-card print-card rounded-2xl p-6 space-y-4 border-cyan-500/40">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  ${badge('STEPUP NOVA Learning Simulation Report', 'cyan')}
+                  <h2 class="font-display font-bold text-2xl text-white mt-2">${esc(state.sim.title)}</h2>
+                  <p class="text-xs text-amber-200 mt-1">${esc(state.simReport.disclaimer || 'Fictional educational simulation — not employment or internship.')}</p>
+                </div>
+                <button id="btn-print-report" class="no-print rounded-xl border border-nova-border bg-nova-surface px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF</button>
+              </div>
+              <p class="text-sm text-slate-200">${esc(state.simReport.executiveSummary)}</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${(state.simReport.skillsAssessment || []).map(sa => `<div class="rounded-xl bg-nova-surface border border-nova-border p-4"><p class="text-xs text-nova-cyan font-semibold">${esc(sa.level)}</p><p class="text-sm font-semibold text-white">${esc(sa.skill)}</p><p class="text-xs text-slate-300 mt-1">${esc(sa.evidence)}</p></div>`).join('')}</div>
+            </div>
+          ` : `
+            <div class="space-y-4">
+              <div class="nova-card rounded-2xl p-5 border-cyan-500/35 space-y-2">
+                <div class="flex flex-wrap gap-2">${badge('STEPUP NOVA Learning Simulation', 'cyan')} ${badge(state.sim.domain, 'blue')} ${badge(state.sim.difficulty, 'slate')}</div>
+                <h2 class="font-display font-bold text-xl text-white">${esc(state.sim.title)}</h2>
+                <p class="text-xs text-amber-200">${esc(state.sim.disclaimer || 'Fictional educational practice scenario — not employment or qualification.')}</p>
+                <p class="text-sm text-slate-300">${esc(state.sim.contextSummary)}</p>
+              </div>
+              ${state.simFeedback ? `
+                <div class="nova-card rounded-2xl p-4 border-emerald-500/35 space-y-1.5">
+                  <p class="text-xs font-semibold text-emerald-300 uppercase">Feedback on Stage ${esc(state.simFeedback.stage)}</p>
+                  <p class="text-sm text-slate-200">${esc(state.simFeedback.coachNote)}</p>
+                </div>
+              ` : ''}
+              ${state.simReflectionPrompt ? `
+                <div class="nova-card rounded-2xl p-6 space-y-3">
+                  <h3 class="font-display font-semibold text-lg text-white">Final Reflection</h3>
+                  <p class="text-sm text-slate-300">${esc(state.simReflectionPrompt)}</p>
+                  <textarea id="sim-reflection-input" rows="4" class="nova-input" placeholder="What did you learn and what would you change?"></textarea>
+                  <button id="btn-sim-finish" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white">Generate Simulation Report</button>
+                </div>
+              ` : `
+                <div class="nova-card rounded-2xl p-6 space-y-4">
+                  <div>
+                    <p class="text-xs font-semibold text-nova-cyan uppercase">Stage ${state.sim.currentStage} of 3</p>
+                    <h3 class="font-display font-semibold text-lg text-white">${esc(state.sim.stageTitle)}</h3>
+                    <p class="text-sm text-slate-300 mt-1">${esc(state.sim.stagePrompt)}</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    ${(state.sim.suggestedChoices || []).map(c => `<button data-sim-choice="${esc(c.id + ': ' + c.label + ' — ' + c.summary)}" class="text-left rounded-xl bg-nova-surface border border-nova-border hover:border-cyan-500/50 p-3.5 transition"><p class="text-xs font-bold text-nova-cyan">Option ${esc(c.id)}</p><p class="text-sm font-semibold text-white">${esc(c.label)}</p><p class="text-xs text-slate-400 mt-1">${esc(c.summary)}</p></button>`).join('')}
+                  </div>
+                  <textarea id="sim-decision-input" rows="3" class="nova-input" placeholder="Select an option above or write your own decision..."></textarea>
+                  <button id="btn-sim-step" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white">${busyFlag ? 'Evaluating...' : 'Submit Decision'}</button>
+                </div>
+              `}
+            </div>
+          `}
+        `;
+      }
+
+      function renderPortfolio() {
+        return `
+          ${pageHeader(
+            'Feature 4 · Structured Evidence',
+            'AI Portfolio Builder',
+            'Add real entries across 11 sections. AI improves clarity strictly from what you write — without inventing awards or numbers.',
+            `<button id="btn-port-summary" ${busyFlag || state.portfolioItems.length === 0 ? 'disabled' : ''} class="rounded-xl border border-nova-border bg-nova-card hover:bg-nova-cardHover px-4 py-2.5 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> Generate Portfolio Summary</button>`
+          )}
+          ${state.portfolioSummary ? `
+            <div class="nova-card rounded-2xl p-5 mb-5 border-cyan-500/40 space-y-2">
+              ${badge(state.portfolioSummary.headline || 'Summary', 'cyan')}
+              <p class="text-sm text-slate-200">${esc(state.portfolioSummary.summary)}</p>
+            </div>
+          ` : ''}
+          <form id="form-portfolio" class="nova-card rounded-2xl p-6 space-y-3.5 mb-6">
+            <h2 class="font-display font-semibold text-white">Add Portfolio Entry</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Section</span><select id="port-section" class="nova-input">${PORTFOLIO_SECTIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Title</span><input id="port-title" required class="nova-input" placeholder="e.g. Water Quality Study" /></label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Date / timeframe</span><input id="port-date" class="nova-input" placeholder="e.g. Autumn 2026" /></label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Organization / context</span><input id="port-context" class="nova-input" placeholder="School club, independent, etc." /></label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Evidence URL (optional)</span><input id="port-url" type="url" class="nova-input" placeholder="https://..." /></label>
+            </div>
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Description / rough notes</span><textarea id="port-desc" rows="3" required class="nova-input" placeholder="Describe what you actually built or did..."></textarea></label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-port-polish" ${busyFlag ? 'disabled' : ''} class="rounded-xl border border-nova-border bg-nova-surface hover:bg-nova-cardHover px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Polish Description</button>
+              <button type="submit" class="nova-btn-primary rounded-xl px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Save Entry</button>
+            </div>
+          </form>
+
+          ${state.portfolioItems.length === 0 ? `
+            <div class="nova-card rounded-2xl p-8 text-center text-sm text-slate-400">Your portfolio is empty. Add your first real entry above.</div>
+          ` : `
+            <div class="space-y-3">
+              ${state.portfolioItems.map(item => `
+                <div class="nova-card rounded-2xl p-5 flex items-start justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap gap-2 items-center">${badge(item.section.replace('_', ' '), 'blue')} ${item.dateLabel ? `<span class="text-xs text-slate-400">${esc(item.dateLabel)}</span>` : ''}</div>
+                    <h3 class="font-display font-semibold text-white">${esc(item.title)}</h3>
+                    ${item.context ? `<p class="text-xs text-slate-400">${esc(item.context)}</p>` : ''}
+                    <p class="text-sm text-slate-300 pt-1">${esc(item.description)}</p>
+                    ${item.evidenceUrl ? `<a href="${esc(item.evidenceUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-nova-cyan hover:underline inline-block">View evidence link →</a>` : ''}
+                  </div>
+                  <button data-del-port="${item.id}" class="text-slate-500 hover:text-rose-300 p-1" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      }
+
+      function renderGapAnalysis() {
+        const g = state.gapAnalysis;
+        return `
+          ${pageHeader(
+            'Feature 5 · Evidence Review',
+            'AI Portfolio Gap Analysis',
+            `Analyzes your ${state.portfolioItems.length} saved portfolio entry(ies) fairly across 6 development dimensions.`,
+            `<button id="btn-run-gap" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Analyzing...' : 'Analyze My Portfolio'}</button>`
+          )}
+          ${!g ? `<div class="nova-card rounded-2xl p-10 text-center text-sm text-slate-400">Click "Analyze My Portfolio" to evaluate your saved portfolio items.</div>` : `
+            <div class="space-y-5">
+              <div class="nova-card rounded-2xl p-5 border-cyan-500/35"><h2 class="font-display font-semibold text-white">Overall Assessment</h2><p class="text-sm text-slate-300 mt-1">${esc(g.overallSummary)}</p></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${(g.dimensions || []).map(d => `
+                  <div class="nova-card rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between"><strong class="text-white text-sm">${esc(d.name)}</strong>${badge(d.evidenceLevel, d.score >= 70 ? 'emerald' : 'amber')}</div>
+                    ${scoreBar('Documented evidence', d.score, 100)}
+                    <p class="text-xs text-slate-300"><strong>Now:</strong> ${esc(d.documentedEvidence)}</p>
+                    <p class="text-xs text-nova-cyan"><strong>Next step:</strong> ${esc(d.recommendedAction)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `}
+        `;
+      }
+
+      function renderRoadmap() {
+        const rm = state.roadmap;
+        const allM = (rm?.horizons || []).flatMap(h => h.milestones || []);
+        const done = state.completedMilestones.length;
+        const pct = allM.length ? Math.round((done / allM.length) * 100) : 0;
+        return `
+          ${pageHeader('Feature 6 · Adaptive Planning', 'AI Personal Development Roadmap', 'Short-, medium-, and long-term milestones paced to your weekly available hours.')}
+          <div class="nova-card rounded-2xl p-5 mb-6 flex flex-col sm:flex-row gap-3 items-end">
+            <label class="block flex-1 w-full space-y-1"><span class="text-xs text-slate-300">Optional focus / goal update</span><input id="rm-focus" class="nova-input" placeholder="e.g. Build a research project before autumn applications" /></label>
+            <button id="btn-gen-roadmap" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white shrink-0 inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Generating...' : (rm ? 'Update Roadmap' : 'Generate Roadmap')}</button>
+          </div>
+          ${!rm ? `<div class="nova-card rounded-2xl p-10 text-center text-sm text-slate-400">No roadmap generated yet. Click "Generate Roadmap" above.</div>` : `
+            <div class="space-y-4">
+              <div class="nova-card rounded-2xl p-5 border-cyan-500/35 space-y-3">
+                <h2 class="font-display font-bold text-xl text-white">${esc(rm.title)}</h2>
+                <p class="text-sm text-slate-300">${esc(rm.summary)}</p>
+                ${scoreBar(`Milestones completed (${done}/${allM.length})`, pct, 100)}
+              </div>
+              ${(rm.horizons || []).map(h => `
+                <div class="nova-card rounded-2xl p-5 space-y-3">
+                  <div>${badge(h.label, 'cyan')}<p class="text-sm text-slate-300 mt-1">${esc(h.objective)}</p></div>
+                  <div class="space-y-2">
+                    ${(h.milestones || []).map(m => {
+                      const isDone = state.completedMilestones.includes(m.id);
+                      return `
+                        <button data-toggle-ms="${esc(m.id)}" class="w-full text-left rounded-xl border p-3.5 flex items-start gap-3 transition ${isDone ? 'bg-emerald-950/25 border-emerald-500/35' : 'bg-nova-surface border-nova-border hover:border-blue-500/40'}">
+                          <i data-lucide="${isDone ? 'check-square' : 'square'}" class="w-5 h-5 ${isDone ? 'text-emerald-400' : 'text-slate-500'} shrink-0 mt-0.5"></i>
+                          <div class="flex-1"><p class="text-sm font-semibold ${isDone ? 'text-emerald-200 line-through' : 'text-white'}">${esc(m.title)}</p><p class="text-xs text-slate-400 mt-0.5">${esc(m.description)}</p></div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      }
+
+      function renderFeedback() {
+        const fb = state.feedbackResult;
+        return `
+          ${pageHeader('Feature 7 · Rubric Evaluation', 'AI Project Feedback', 'Submit a project description or proposal for honest 8-criterion feedback — zero empty praise.')}
+          <form id="form-feedback" class="nova-card rounded-2xl p-6 space-y-4 mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="block sm:col-span-2 space-y-1.5"><span class="text-sm font-medium text-slate-200">Project title</span><input name="projectTitle" required class="nova-input" placeholder="e.g. Solar Dehydrator Prototype" /></label>
+              <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Stage</span><select name="stage" class="nova-input"><option value="idea">Early idea</option><option value="proposal">Proposal</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></label>
+            </div>
+            <label class="block space-y-1.5"><span class="text-sm font-medium text-slate-200">Proposal / progress description</span><textarea name="text" required minlength="40" rows="5" class="nova-input" placeholder="Describe your problem statement, method, evidence, and impact (min 40 characters)..."></textarea></label>
+            <button type="submit" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Evaluating...' : 'Evaluate Project'}</button>
+          </form>
+          ${fb ? `
+            <div class="space-y-4">
+              <div class="nova-card rounded-2xl p-5 border-cyan-500/35">
+                <div class="flex items-center justify-between"><h2 class="font-display font-bold text-xl text-white">Evaluation Result</h2>${badge(`${fb.overallScore}/100`, fb.overallScore >= 75 ? 'emerald' : 'cyan')}</div>
+                <p class="text-sm text-slate-200 mt-1.5">${esc(fb.verdict)}</p>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${(fb.criteria || []).map(c => `<div class="nova-card rounded-2xl p-4 space-y-2">${scoreBar(c.name, c.score, 10)}<p class="text-xs text-slate-300">${esc(c.assessment)}</p><p class="text-xs text-nova-cyan"><strong>Improve:</strong> ${esc(c.suggestion)}</p></div>`).join('')}
+              </div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function renderCreator() {
+        const step = state.creatorActiveStep;
+        const currData = state.creatorStepsData[step];
+        return `
+          ${pageHeader(
+            'Modular Premium Architecture',
+            'STEPUP Experience Creator',
+            'Create an original real-world initiative across 10 structured stages — without falsely claiming confirmed partnerships or unmeasured impact.',
+            badge('Open Beta Module', 'cyan')
+          )}
+          <div class="nova-card rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Initiative working title</span><input id="cr-title" class="nova-input" value="${esc(state.creatorTitle)}" placeholder="e.g. Neighborhood Water Literacy Drive" /></label>
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Interest area</span><input id="cr-interest" class="nova-input" value="${esc(state.creatorInterest)}" placeholder="e.g. Environmental science, youth education" /></label>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-5">
+            ${CREATOR_STAGES.map((name, i) => {
+              const n = i + 1;
+              const active = step === n;
+              const done = Boolean(state.creatorStepsData[n]?.notes || state.creatorStepsData[n]?.output);
+              return `<button data-cr-step="${n}" class="text-left rounded-xl border p-2.5 text-xs transition ${active ? 'border-cyan-500/60 bg-cyan-500/15 text-white' : done ? 'border-emerald-500/35 bg-emerald-950/25 text-emerald-200' : 'border-nova-border bg-nova-surface text-slate-400'}"><strong class="block mb-0.5">Step ${n}</strong><span class="leading-tight line-clamp-2">${name}</span></button>`;
+            }).join('')}
+          </div>
+          <div class="nova-card rounded-2xl p-6 space-y-4">
+            <div><p class="text-xs font-semibold text-nova-cyan uppercase">Stage ${step} of 10</p><h2 class="font-display font-bold text-xl text-white">${CREATOR_STAGES[step - 1]}</h2></div>
+            <textarea id="cr-notes" rows="4" class="nova-input" placeholder="Write your notes, ideas, or documented evidence for this stage...">${esc(currData?.notes || '')}</textarea>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-cr-save" class="rounded-xl border border-nova-border bg-nova-surface hover:bg-nova-cardHover px-4 py-2 text-xs font-semibold text-white">Save Stage Notes</button>
+              <button id="btn-cr-ai" ${busyFlag ? 'disabled' : ''} class="nova-btn-primary rounded-xl px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4"></i> ${busyFlag ? 'Generating...' : `Generate Stage ${step} Guidance`}</button>
+            </div>
+            ${currData?.output ? `
+              <div class="pt-4 border-t border-nova-border space-y-3">
+                <p class="text-sm text-slate-200">${esc(currData.output.guidanceSummary)}</p>
+                <div class="rounded-xl bg-nova-surface border border-nova-border p-4"><p class="text-xs font-semibold text-nova-cyan mb-1">Draft Output</p><p class="text-sm text-slate-200 whitespace-pre-wrap">${esc(currData.output.draftOutput || '')}</p></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderSettings() {
+        const p = state.profile;
+        return `
+          ${pageHeader('Account, AI Key & Privacy', 'Settings & Privacy Controls', 'Manage your profile, under-18 privacy settings, local data exports, and optional Gemini API key.')}
+          <div class="nova-card rounded-2xl p-6 mb-6 border-cyan-500/35 space-y-3">
+            <h2 class="font-display font-semibold text-white">Live Google Gemini API Configuration (Optional Local Key)</h2>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              For this standalone HTML file, you may enter your own Google Gemini API key (stored only in this browser's localStorage). For public production websites, always deploy the companion <strong>stepup-nova-platform.zip</strong> with Netlify Functions so API keys remain strictly server-side.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="block sm:col-span-2 space-y-1"><span class="text-xs text-slate-300">Gemini API key</span><input id="set-gemini-key" type="password" class="nova-input" value="${esc(getApiKey())}" placeholder="Paste your Gemini API key..." /></label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Model</span><input id="set-gemini-model" class="nova-input" value="${esc(getGeminiModel())}" /></label>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="btn-save-ai-key" class="nova-btn-primary rounded-xl px-4 py-2 text-xs font-semibold text-white">Save API Key Locally</button>
+              <button id="btn-clear-ai-key" class="rounded-xl border border-nova-border bg-nova-surface px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white">Remove Key</button>
+            </div>
+          </div>
+
+          <form id="form-profile" class="nova-card rounded-2xl p-6 space-y-4 mb-6">
+            <h2 class="font-display font-semibold text-white">Student Profile</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Display name</span><input name="displayName" class="nova-input" value="${esc(p.displayName)}" placeholder="Your name" /></label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Country</span><input name="country" class="nova-input" value="${esc(p.country)}" placeholder="e.g. Pakistan" /></label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Education level</span>
+                <select name="educationLevel" class="nova-input">${[['secondary','Secondary'],['high_school','High school'],['college','College'],['undergraduate','Undergraduate'],['graduate','Graduate']].map(([v,l]) => `<option value="${v}" ${p.educationLevel===v?'selected':''}>${l}</option>`).join('')}</select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Age range</span>
+                <select name="ageBand" class="nova-input">${[['prefer_not_to_say','Prefer not to say'],['13_15','13–15 (minor)'],['16_17','16–17 (minor)'],['18_21','18–21'],['22_plus','22+']].map(([v,l]) => `<option value="${v}" ${p.ageBand===v?'selected':''}>${l}</option>`).join('')}</select>
+              </label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Hours per week</span><input name="weeklyHours" type="number" min="1" max="60" class="nova-input" value="${esc(p.weeklyHours)}" /></label>
+            </div>
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Academic interests (comma-separated)</span><input name="interests" class="nova-input" value="${esc(p.interests)}" placeholder="Biology, CS, Economics" /></label>
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Existing skills (comma-separated)</span><input name="skills" class="nova-input" value="${esc(p.skills)}" placeholder="Writing, Python, Research" /></label>
+            <label class="block space-y-1"><span class="text-xs text-slate-300">Goals</span><textarea name="goals" rows="3" class="nova-input" placeholder="What do you want to achieve in the next 6–12 months?">${esc(p.goals)}</textarea></label>
+            <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" name="aiConsent" ${p.aiConsent ? 'checked' : ''} class="mt-0.5" /><span>Allow sending my entered prompts and profile context to Google Gemini when I click an AI button.</span></label>
+            <button type="submit" class="nova-btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold text-white">Save Profile</button>
+          </form>
+
+          <div class="nova-card rounded-2xl p-6 flex flex-wrap gap-3 items-center justify-between">
+            <div><h3 class="font-display font-semibold text-white text-sm">Data Controls</h3><p class="text-xs text-slate-400">Export or reset all workspace data stored in this browser.</p></div>
+            <div class="flex gap-2">
+              <button id="btn-export-json" class="rounded-xl border border-nova-border bg-nova-surface px-4 py-2 text-xs font-semibold text-white inline-flex items-center gap-1.5"><i data-lucide="download" class="w-4 h-4"></i> Export JSON</button>
+              <button id="btn-reset-all" class="rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 py-2 text-xs font-semibold text-rose-200">Reset All Data</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const root = document.getElementById('app-root');
+        let html = '';
+        if (state.route === 'landing') {
+          html = renderLanding();
+        } else {
+          let inner = '';
+          switch (state.route) {
+            case 'dashboard': inner = renderDashboard(); break;
+            case 'opportunities': inner = renderOpportunities(); break;
+            case 'knowledge': inner = renderKnowledge(); break;
+            case 'simulator': inner = renderSimulator(); break;
+            case 'portfolio': inner = renderPortfolio(); break;
+            case 'gap': inner = renderGapAnalysis(); break;
+            case 'roadmap': inner = renderRoadmap(); break;
+            case 'feedback': inner = renderFeedback(); break;
+            case 'creator': inner = renderCreator(); break;
+            case 'settings': inner = renderSettings(); break;
+            default: inner = renderDashboard();
+          }
+          html = renderAppShell(inner);
+        }
+        root.innerHTML = html;
+        if (window.lucide) lucide.createIcons();
+        bindEvents();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('[data-nav]').forEach(el => {
+          el.addEventListener('click', () => navigate(el.getAttribute('data-nav')));
+        });
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        if (menuBtn) menuBtn.addEventListener('click', () => { state.mobileNavOpen = true; render(); });
+        const closeBtn = document.getElementById('mobile-close-btn');
+        if (closeBtn) closeBtn.addEventListener('click', () => { state.mobileNavOpen = false; render(); });
+        const overlay = document.getElementById('mobile-overlay');
+        if (overlay) overlay.addEventListener('click', () => { state.mobileNavOpen = false; render(); });
+
+        // Opportunity Filters
+        const syncFilter = (id, key) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => {
+            state.oppFilters[key] = el.value;
+            saveState();
+            if (el.tagName === 'SELECT' || key === 'deadlineBefore') render();
+          });
+        };
+        syncFilter('opp-f-category', 'category');
+        syncFilter('opp-f-country', 'country');
+        syncFilter('opp-f-edu', 'educationLevel');
+        syncFilter('opp-f-format', 'format');
+        syncFilter('opp-f-cost', 'costType');
+        syncFilter('opp-f-age', 'age');
+        syncFilter('opp-f-deadline', 'deadlineBefore');
+        syncFilter('opp-f-skills', 'skills');
+
+        document.querySelectorAll('[data-toggle-opp]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-opp');
+            const idx = state.savedOppIds.indexOf(id);
+            if (idx === -1) { state.savedOppIds.push(id); showToast('Opportunity saved.', 'success'); }
+            else { state.savedOppIds.splice(idx, 1); showToast('Removed bookmark.', 'info'); }
+            saveState();
+            render();
+          });
+        });
+
+        const addOppBtn = document.getElementById('btn-open-add-opp');
+        if (addOppBtn) addOppBtn.addEventListener('click', () => {
+          openModal('Add Verified Opportunity', `
+            <form id="modal-add-opp" class="space-y-3 text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Title</span><input name="title" required class="nova-input" /></label>
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Organization</span><input name="organization" required class="nova-input" /></label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Category</span><select name="category" class="nova-input">${OPP_CATEGORIES.filter(([v])=>v!=='all').map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Source name</span><input name="sourceName" required class="nova-input" placeholder="Official portal" /></label>
+              </div>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Official application URL</span><input name="officialUrl" type="url" required class="nova-input" placeholder="https://..." /></label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Countries</span><input name="countries" class="nova-input" value="Global" /></label>
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Format</span><select name="format" class="nova-input"><option value="online">Online</option><option value="in_person">In-person</option><option value="hybrid">Hybrid</option></select></label>
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Cost</span><select name="costType" class="nova-input"><option value="free">Free</option><option value="funded">Funded</option><option value="paid">Paid</option></select></label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Deadline</span><input name="deadline" type="date" class="nova-input" /></label>
+                <label class="block space-y-1"><span class="text-xs text-slate-300">Last verified</span><input name="lastVerifiedAt" type="date" class="nova-input" value="${new Date().toISOString().slice(0,10)}" /></label>
+              </div>
+              <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" name="isRolling" /> Rolling deadline</label>
+              <label class="block space-y-1"><span class="text-xs text-slate-300">Description</span><textarea name="description" rows="2" class="nova-input"></textarea></label>
+              <div class="flex justify-end gap-2 pt-2"><button type="submit" class="nova-btn-primary rounded-xl px-5 py-2 text-xs font-semibold text-white">Save Opportunity</button></div>
+            </form>
+          `, (body) => {
+            body.querySelector('#modal-add-opp').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const fd = new FormData(e.target);
+              const url = String(fd.get('officialUrl') || '').trim();
+              if (!isValidUrl(url)) { showToast('Please enter a valid https:// or http:// URL.', 'error'); return; }
+              const opp = {
+                id: 'opp-' + Date.now(),
+                title: String(fd.get('title')).trim(),
+                organization: String(fd.get('organization')).trim(),
+                category: String(fd.get('category')),
+                sourceName: String(fd.get('sourceName')).trim(),
+                officialUrl: url,
+                countryEligibility: splitCsv(fd.get('countries') || 'Global'),
+                format: String(fd.get('format')),
+                costType: String(fd.get('costType')),
+                deadline: String(fd.get('deadline') || ''),
+                isRolling: fd.get('isRolling') === 'on',
+                lastVerifiedAt: String(fd.get('lastVerifiedAt') || new Date().toISOString().slice(0,10)),
+                description: String(fd.get('description') || '').trim()
+              };
+              state.opportunities.unshift(opp);
+              logActivity(`Added opportunity: ${opp.title}`);
+              saveState();
+              closeModal();
+              showToast('Verified opportunity added!', 'success');
+              render();
+            });
+          });
+        });
+
+        const guideBtn = document.getElementById('btn-ai-guide-opp');
+        if (guideBtn) guideBtn.addEventListener('click', async () => {
+          state.oppAiError = '';
+          busyFlag = true; render();
+          try {
+            const { model, data } = await callGeminiJson(
+              'You are the STEPUP NOVA Opportunity Discovery Strategist. NEVER invent specific fake scholarship names, deadlines, or fake URLs. Instead, suggest real opportunity categories, skills to build, and exact Google search queries students can click to find genuine official programs. Output strictly JSON.',
+              `Student Profile: ${JSON.stringify(state.profile)}\nActive Filters: ${JSON.stringify(state.oppFilters)}\nReturn JSON: {"strategySummary":"2 concise sentences tailored to this student","recommendedCategories":["3-5 categories"],"skillsToBuild":["3-4 concrete skills"],"searchQueries":["4-6 specific Google search queries targeting official .org/.edu/gov program pages"]}`,
+              0.3
+            );
+            state.oppAiGuide = Object.assign({ model }, data);
+            logActivity('Generated AI Opportunity Discovery Guide');
+            saveState();
+            showToast('AI discovery guide ready!', 'success');
+          } catch (err) {
+            state.oppAiError = err.message;
+            showToast(err.message, 'error');
+          } finally { busyFlag = false; render(); }
+        });
+
+        const pasteForm = document.getElementById('form-opp-paste');
+        if (pasteForm) pasteForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const rawText = String(fd.get('rawText') || '').trim();
+          const officialUrl = String(fd.get('officialUrl') || '').trim();
+          const sourceName = String(fd.get('sourceName') || '').trim();
+          if (officialUrl && !isValidUrl(officialUrl)) {
+            showToast('Official link must start with https:// or http://', 'error');
+            return;
+          }
+          state.oppAiError = '';
+          busyFlag = true; render();
+          try {
+            const { model, data } = await callGeminiJson(
+              'You are the STEPUP NOVA Eligibility & Fit Analyzer. Analyze ONLY the opportunity text provided by the student against their profile. NEVER invent missing deadlines, URLs, or facts not in the pasted text. Output strictly JSON.',
+              `Student Profile: ${JSON.stringify(state.profile)}\nActive Filters: ${JSON.stringify(state.oppFilters)}\nOfficial URL provided: ${officialUrl || 'None'}\nPasted Opportunity Text:\n${rawText.slice(0, 4500)}\nReturn JSON: {"title":"Extracted title","organization":"Extracted org or Unknown","category":"scholarship|competition|internship|research|fellowship|volunteering|hackathon|online_course|entrepreneurship|leadership","format":"online|in_person|hybrid","costType":"free|funded|paid|unknown","deadline":"YYYY-MM-DD or empty string if unclear","description":"1-2 sentence summary","fitScore":0-100,"fitSummary":"Honest explanation of why it matches or does not match","missingOrUnclear":["Requirements missing or unclear in text"],"nextSteps":["1-3 actionable steps"]}`,
+              0.2
+            );
+            state.oppPasteResult = Object.assign({ model, officialUrl, sourceName: sourceName || data.organization || 'Student pasted source' }, data);
+            saveState();
+            showToast('Eligibility & fit analysis ready!', 'success');
+          } catch (err) {
+            state.oppAiError = err.message;
+            showToast(err.message, 'error');
+          } finally { busyFlag = false; render(); }
+        });
+
+        const saveParsedBtn = document.getElementById('btn-save-parsed-opp');
+        if (saveParsedBtn && state.oppPasteResult) saveParsedBtn.addEventListener('click', () => {
+          const r = state.oppPasteResult;
+          const validCats = OPP_CATEGORIES.map(([v]) => v).filter(v => v !== 'all');
+          const cat = validCats.includes(r.category) ? r.category : 'scholarship';
+          const url = isValidUrl(r.officialUrl) ? r.officialUrl : '';
+          if (!url) {
+            showToast('Please paste an official https:// link in the analyzer box before saving.', 'info');
+            return;
+          }
+          const opp = {
+            id: 'opp-' + Date.now(),
+            title: r.title || 'Saved Opportunity',
+            organization: r.organization || 'Unknown Organization',
+            category: cat,
+            sourceName: r.sourceName || r.organization || 'Official page',
+            officialUrl: url,
+            countryEligibility: ['Global'],
+            format: ['online', 'in_person', 'hybrid'].includes(r.format) ? r.format : 'online',
+            costType: ['free', 'funded', 'paid', 'unknown'].includes(r.costType) ? r.costType : 'unknown',
+            deadline: /^\d{4}-\d{2}-\d{2}$/.test(r.deadline || '') ? r.deadline : '',
+            isRolling: !(/^\d{4}-\d{2}-\d{2}$/.test(r.deadline || '')),
+            lastVerifiedAt: new Date().toISOString().slice(0, 10),
+            description: r.description || r.fitSummary || ''
+          };
+          state.opportunities.unshift(opp);
+          logActivity(`Saved analyzed opportunity: ${opp.title}`);
+          saveState();
+          showToast('Saved to My Opportunities!', 'success');
+          render();
+        });
+
+        const rankBtn = document.getElementById('btn-ai-rank-opp');
+        if (rankBtn) rankBtn.addEventListener('click', async () => {
+          state.oppAiError = '';
+          const eligible = state.opportunities.filter(o => checkHardEligibility(o, state.oppFilters).eligible);
+          if (eligible.length === 0) {
+            state.oppAiError = 'No saved opportunities passed the current filters yet. Click "AI Discovery Guide" for tailored search links, paste any listing into "Paste & Analyze", or add a verified opportunity first.';
+            render();
+            return;
+          }
+          busyFlag = true; render();
+          try {
+            const { model, data } = await callGeminiJson(
+              'You are the STEPUP NOVA Opportunity Ranking Engine. Rank ONLY the provided opportunities. NEVER invent new programs, deadlines, or URLs. Output strictly JSON.',
+              `Student Profile: ${JSON.stringify(state.profile)}\nQualifying Opportunities: ${JSON.stringify(eligible)}\nReturn JSON: {"overallAdvice":"...","rankings":[{"opportunityId":"exact id","title":"exact title","matchScore":0-100,"whyItMatches":"...","missingRequirementsOrRisks":["..."]}]}`,
+              0.25
+            );
+            state.oppAiResult = Object.assign({ model }, data);
+            logActivity(`AI ranked ${data.rankings?.length || 0} opportunity match(es)`);
+            saveState();
+            showToast('AI ranking complete!', 'success');
+          } catch (err) {
+            state.oppAiError = err.message;
+            showToast(err.message, 'error');
+          } finally { busyFlag = false; render(); }
+        });
+
+        // Knowledge-to-Action
+        const k2aForm = document.getElementById('form-k2a');
+        if (k2aForm) k2aForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          busyFlag = true; render();
+          try {
+            const { model, data } = await callGeminiJson(
+              'You are the STEPUP NOVA Knowledge-to-Action Engine. Turn academic topics into safe, realistic student projects. Output strictly JSON.',
+              `Subject: ${fd.get('subject')}\nTopic: ${fd.get('topic')}\nInterests: ${fd.get('interests')}\nSkill: ${fd.get('skillLevel')}\nEducation: ${fd.get('educationLevel')}\nDuration: ${fd.get('duration')}\nResources: ${fd.get('resources')}\nReturn JSON: {"projectTitle":"...","summary":"...","realWorldApplications":["..."],"measurableOutcomes":["..."],"stepByStepPlan":[{"phase":"Week 1","title":"...","actions":["..."]}],"skillsDeveloped":["..."]}`,
+              0.4
+            );
+            state.lastBlueprint = Object.assign({ model }, data);
+            saveState();
+            showToast('Blueprint generated!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+
+        const saveBpBtn = document.getElementById('btn-save-blueprint');
+        if (saveBpBtn && state.lastBlueprint) saveBpBtn.addEventListener('click', () => {
+          state.projects.unshift({
+            id: 'proj-' + Date.now(),
+            title: state.lastBlueprint.projectTitle,
+            source: 'knowledge_to_action',
+            summary: state.lastBlueprint.summary
+          });
+          logActivity(`Saved project: ${state.lastBlueprint.projectTitle}`);
+          saveState();
+          showToast('Saved to My Projects!', 'success');
+        });
+
+        // Simulator
+        const simDom = document.getElementById('sim-domain');
+        if (simDom) simDom.addEventListener('change', () => { state.simDomain = simDom.value; saveState(); });
+        const simDiff = document.getElementById('sim-difficulty');
+        if (simDiff) simDiff.addEventListener('change', () => { state.simDifficulty = simDiff.value; saveState(); });
+        const simReset = document.getElementById('btn-sim-reset');
+        if (simReset) simReset.addEventListener('click', () => {
+          state.sim = null; state.simHistory = []; state.simFeedback = null; state.simReflectionPrompt = ''; state.simReport = null; saveState(); render();
+        });
+        const simStart = document.getElementById('btn-sim-start');
+        if (simStart) simStart.addEventListener('click', async () => {
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'You are the STEPUP NOVA AI Experience Simulator. Label clearly as a fictional educational simulation, never employment or internship. Return JSON.',
+              `Start a 3-stage simulation. Domain: ${state.simDomain}. Difficulty: ${state.simDifficulty}. Return JSON: {"title":"...","disclaimer":"STEPUP NOVA Educational Learning Simulation — fictional practice scenario.","domain":"${state.simDomain}","difficulty":"${state.simDifficulty}","contextSummary":"...","currentStage":1,"stageTitle":"...","stagePrompt":"...","suggestedChoices":[{"id":"A","label":"...","summary":"..."},{"id":"B","label":"...","summary":"..."},{"id":"C","label":"...","summary":"..."}]}`,
+              0.45
+            );
+            state.sim = data; state.simHistory = []; state.simFeedback = null; state.simReport = null; state.simReflectionPrompt = '';
+            saveState(); showToast('Simulation started!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+        document.querySelectorAll('[data-sim-choice]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('sim-decision-input');
+            if (inp) inp.value = btn.getAttribute('data-sim-choice');
+          });
+        });
+        const simStepBtn = document.getElementById('btn-sim-step');
+        if (simStepBtn) simStepBtn.addEventListener('click', async () => {
+          const decision = (document.getElementById('sim-decision-input')?.value || '').trim();
+          if (!decision) { showToast('Enter or select a decision first.', 'info'); return; }
+          busyFlag = true; render();
+          try {
+            const st = state.sim.currentStage;
+            const { data } = await callGeminiJson(
+              'You are the STEPUP NOVA Experience Simulator Coach. Return strictly JSON.',
+              `Scenario: ${state.sim.title} (${state.sim.domain}, ${state.sim.difficulty}). Stage ${st}/3 decision: "${decision}". History: ${JSON.stringify(state.simHistory)}. Return JSON: {"feedback":{"stage":${st},"coachNote":"..."},"readyForReflection":${st>=3},"nextStage":${st<3?`{"currentStage":${st+1},"stageTitle":"...","stagePrompt":"...","suggestedChoices":[{"id":"A","label":"...","summary":"..."},{"id":"B","label":"...","summary":"..."},{"id":"C","label":"...","summary":"..."}]}`:'null'},"reflectionPrompt":${st>=3?'"Reflect on what you learned and what you would change."':'null'}}`,
+              0.45
+            );
+            state.simHistory.push({ stage: st, decision, feedback: data.feedback });
+            state.simFeedback = data.feedback;
+            if (data.readyForReflection) state.simReflectionPrompt = data.reflectionPrompt || 'What did you learn?';
+            else if (data.nextStage) Object.assign(state.sim, data.nextStage);
+            saveState();
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+        const simFinishBtn = document.getElementById('btn-sim-finish');
+        if (simFinishBtn) simFinishBtn.addEventListener('click', async () => {
+          const reflection = (document.getElementById('sim-reflection-input')?.value || '').trim();
+          if (!reflection) { showToast('Write a short reflection first.', 'info'); return; }
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Generate an honest STEPUP NOVA Learning Simulation Report. Never claim real employment or internship. Return JSON.',
+              `Scenario: ${state.sim.title}. History: ${JSON.stringify(state.simHistory)}. Reflection: ${reflection}. Return JSON: {"disclaimer":"Fictional STEPUP NOVA Learning Simulation — not employment or qualification.","executiveSummary":"...","skillsAssessment":[{"skill":"Analytical Thinking","level":"Developing|Proficient|Strong","evidence":"..."},{"skill":"Decision Making","level":"Developing|Proficient|Strong","evidence":"..."},{"skill":"Ethics & Communication","level":"Developing|Proficient|Strong","evidence":"..."}]}`,
+              0.35
+            );
+            state.simReport = data;
+            logActivity(`Completed learning simulation: ${state.sim.title}`);
+            saveState(); showToast('Report ready!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+        const printBtn = document.getElementById('btn-print-report');
+        if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+        // Portfolio Builder
+        const portForm = document.getElementById('form-portfolio');
+        if (portForm) portForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const item = {
+            id: 'pi-' + Date.now(),
+            section: document.getElementById('port-section').value,
+            title: document.getElementById('port-title').value.trim(),
+            dateLabel: document.getElementById('port-date').value.trim(),
+            context: document.getElementById('port-context').value.trim(),
+            evidenceUrl: document.getElementById('port-url').value.trim(),
+            description: document.getElementById('port-desc').value.trim()
+          };
+          state.portfolioItems.unshift(item);
+          logActivity(`Added portfolio item: ${item.title}`);
+          saveState(); showToast('Portfolio entry saved!', 'success'); render();
+        });
+        document.querySelectorAll('[data-del-port]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-port');
+            state.portfolioItems = state.portfolioItems.filter(i => i.id !== id);
+            saveState(); render();
+          });
+        });
+        const polishBtn = document.getElementById('btn-port-polish');
+        if (polishBtn) polishBtn.addEventListener('click', async () => {
+          const title = document.getElementById('port-title').value.trim();
+          const desc = document.getElementById('port-desc').value.trim();
+          if (!title && !desc) { showToast('Write a title or rough notes first.', 'info'); return; }
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Improve student portfolio writing using ONLY stated facts. NEVER invent awards, metrics, or claims. Return JSON.',
+              `Title: ${title}\nNotes: ${desc}\nReturn JSON: {"improvedTitle":"...","improvedDescription":"..."}`,
+              0.25
+            );
+            const tEl = document.getElementById('port-title');
+            const dEl = document.getElementById('port-desc');
+            if (tEl && data.improvedTitle) tEl.value = data.improvedTitle;
+            if (dEl && data.improvedDescription) dEl.value = data.improvedDescription;
+            showToast('Entry polished strictly from your notes!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; }
+        });
+        const sumBtn = document.getElementById('btn-port-summary');
+        if (sumBtn) sumBtn.addEventListener('click', async () => {
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Write a factual portfolio summary strictly grounded in the provided entries. Never invent achievements. Return JSON.',
+              `Entries: ${JSON.stringify(state.portfolioItems)}\nReturn JSON: {"headline":"...","summary":"..."}`,
+              0.25
+            );
+            state.portfolioSummary = data; saveState(); showToast('Portfolio summary generated!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+
+        // Gap Analysis
+        const gapBtn = document.getElementById('btn-run-gap');
+        if (gapBtn) gapBtn.addEventListener('click', async () => {
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Assess the student portfolio fairly across 6 dimensions: Practical experience, Leadership, Research, Technical skills, Community involvement, Project development. Return JSON.',
+              `Profile: ${JSON.stringify(state.profile)}\nEntries: ${JSON.stringify(state.portfolioItems)}\nReturn JSON: {"overallSummary":"...","dimensions":[{"name":"...","evidenceLevel":"None documented|Emerging|Developing|Strong","score":0-100,"documentedEvidence":"...","recommendedAction":"..."}]}`,
+              0.3
+            );
+            state.gapAnalysis = data; logActivity('Ran Portfolio Gap Analysis'); saveState(); showToast('Gap analysis complete!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+
+        // Roadmap
+        const rmBtn = document.getElementById('btn-gen-roadmap');
+        if (rmBtn) rmBtn.addEventListener('click', async () => {
+          const focus = document.getElementById('rm-focus')?.value || '';
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Create a realistic short/medium/long-term student development roadmap. Assign unique milestone IDs. Output strictly JSON.',
+              `Profile: ${JSON.stringify(state.profile)}\nFocus: ${focus}\nReturn JSON: {"title":"...","summary":"...","horizons":[{"id":"short","label":"Short-Term (Weeks 1-8)","objective":"...","milestones":[{"id":"st-1","title":"...","description":"..."}]},{"id":"med","label":"Medium-Term (Months 3-6)","objective":"...","milestones":[{"id":"mt-1","title":"...","description":"..."}]},{"id":"long","label":"Long-Term (Months 6-12)","objective":"...","milestones":[{"id":"lt-1","title":"...","description":"..."}]}]}`,
+              0.35
+            );
+            state.roadmap = data; state.completedMilestones = []; logActivity(`Generated roadmap: ${data.title}`); saveState(); showToast('Roadmap generated!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+        document.querySelectorAll('[data-toggle-ms]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-toggle-ms');
+            const idx = state.completedMilestones.indexOf(id);
+            if (idx === -1) state.completedMilestones.push(id);
+            else state.completedMilestones.splice(idx, 1);
+            saveState(); render();
+          });
+        });
+
+        // Project Feedback
+        const fbForm = document.getElementById('form-feedback');
+        if (fbForm) fbForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'Evaluate honestly across 8 criteria: Clarity, Problem identification, Originality, Feasibility, Practical implementation, Evidence, Measurable impact, Potential improvements. Zero generic praise. Return JSON.',
+              `Title: ${fd.get('projectTitle')}\nStage: ${fd.get('stage')}\nText: ${fd.get('text')}\nReturn JSON: {"overallScore":0-100,"verdict":"...","criteria":[{"name":"Clarity","score":0-10,"assessment":"...","suggestion":"..."}]}`,
+              0.3
+            );
+            state.feedbackResult = data; logActivity(`Evaluated project: ${fd.get('projectTitle')}`); saveState(); showToast('Feedback ready!', 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+
+        // Experience Creator
+        document.querySelectorAll('[data-cr-step]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.creatorActiveStep = Number(btn.getAttribute('data-cr-step'));
+            saveState(); render();
+          });
+        });
+        const crTitle = document.getElementById('cr-title');
+        if (crTitle) crTitle.addEventListener('input', () => { state.creatorTitle = crTitle.value; saveState(); });
+        const crInt = document.getElementById('cr-interest');
+        if (crInt) crInt.addEventListener('input', () => { state.creatorInterest = crInt.value; saveState(); });
+        const crSave = document.getElementById('btn-cr-save');
+        if (crSave) crSave.addEventListener('click', () => {
+          const step = state.creatorActiveStep;
+          state.creatorStepsData[step] = Object.assign({}, state.creatorStepsData[step], { notes: document.getElementById('cr-notes').value });
+          saveState(); showToast(`Saved Stage ${step} notes.`, 'success'); render();
+        });
+        const crAi = document.getElementById('btn-cr-ai');
+        if (crAi) crAi.addEventListener('click', async () => {
+          if (!state.creatorInterest.trim()) { showToast('Enter your interest area first.', 'info'); return; }
+          const step = state.creatorActiveStep;
+          const notes = document.getElementById('cr-notes').value;
+          busyFlag = true; render();
+          try {
+            const { data } = await callGeminiJson(
+              'You are the STEPUP Experience Creator Co-Pilot. Never claim confirmed partnerships or unverified community impact. Output strictly JSON.',
+              `Title: ${state.creatorTitle}\nInterest: ${state.creatorInterest}\nStage ${step}/10: ${CREATOR_STAGES[step-1]}\nNotes: ${notes}\nReturn JSON: {"guidanceSummary":"...","draftOutput":"..."}`,
+              0.4
+            );
+            state.creatorStepsData[step] = { notes, output: data };
+            logActivity(`Experience Creator Stage ${step}: ${CREATOR_STAGES[step-1]}`);
+            saveState(); showToast(`Stage ${step} guidance generated!`, 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          finally { busyFlag = false; render(); }
+        });
+
+        // Settings
+        const saveKeyBtn = document.getElementById('btn-save-ai-key');
+        if (saveKeyBtn) saveKeyBtn.addEventListener('click', () => {
+          safeWriteStorage(AI_KEY_STORAGE, document.getElementById('set-gemini-key').value.trim());
+          safeWriteStorage(AI_MODEL_STORAGE, document.getElementById('set-gemini-model').value.trim() || 'gemini-2.5-flash');
+          showToast('Gemini API key saved locally in this browser.', 'success');
+          render();
+        });
+        const clearKeyBtn = document.getElementById('btn-clear-ai-key');
+        if (clearKeyBtn) clearKeyBtn.addEventListener('click', () => {
+          safeRemoveStorage(AI_KEY_STORAGE);
+          showToast('API key removed.', 'info');
+          render();
+        });
+        const profForm = document.getElementById('form-profile');
+        if (profForm) profForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          state.profile = {
+            displayName: String(fd.get('displayName') || '').trim(),
+            country: String(fd.get('country') || '').trim(),
+            educationLevel: String(fd.get('educationLevel')),
+            ageBand: String(fd.get('ageBand')),
+            weeklyHours: Math.max(1, Math.min(60, Number(fd.get('weeklyHours')) || 5)),
+            interests: String(fd.get('interests') || '').trim(),
+            skills: String(fd.get('skills') || '').trim(),
+            goals: String(fd.get('goals') || '').trim(),
+            aiConsent: fd.get('aiConsent') === 'on',
+            visibility: 'private'
+          };
+          saveState(); showToast('Profile saved!', 'success'); render();
+        });
+        const expBtn = document.getElementById('btn-export-json');
+        if (expBtn) expBtn.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'stepup-nova-data.json'; a.click(); URL.revokeObjectURL(url);
+          showToast('Data export downloaded.', 'success');
+        });
+        const resetBtn = document.getElementById('btn-reset-all');
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+          openModal('Reset All Local Data?', `
+            <p class="text-sm text-slate-300 mb-5">This clears your saved profile, portfolio entries, projects, opportunities, roadmap, and activity log from this browser.</p>
+            <div class="flex justify-end gap-2">
+              <button id="cancel-reset" class="rounded-xl border border-nova-border bg-nova-surface px-4 py-2 text-xs font-semibold text-white">Cancel</button>
+              <button id="confirm-reset" class="rounded-xl bg-rose-600 hover:bg-rose-500 px-4 py-2 text-xs font-semibold text-white">Yes, Reset Everything</button>
+            </div>
+          `, (body) => {
+            body.querySelector('#cancel-reset').addEventListener('click', closeModal);
+            body.querySelector('#confirm-reset').addEventListener('click', () => {
+              state = defaultState();
+              safeRemoveStorage(STORAGE_KEY);
+              closeModal();
+              showToast('Workspace reset.', 'info');
+              render();
+            });
+          });
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
